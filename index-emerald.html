@@ -1080,25 +1080,8 @@
             const day = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
             return `${day} ${item.time}`;
         }
-        // Events for the countdown and "now praying" screen, for special prayers dated dateKey
-        function customEventsFor(dateKey, now) {
-            return customSpecials
-                .filter(sp => sp.date === dateKey && isSpecialPrayerVisible(sp, now))
-                .map(sp => {
-                    const [h, m] = sp.time.split(':').map(Number);
-                    return {
-                        prayer: `custom:${sp.id}`,
-                        type: 'CUSTOM',
-                        time: sp.time,
-                        minutes: h * 60 + m,
-                        displayName: sp.name,
-                        displayNameAr: '',
-                        isSpecial: true,
-                        isCustom: true,
-                        durationMinutes: 15
-                    };
-                });
-        }
+        // Admin special prayers are listed in the sidebar only: they may be held at another masjid,
+        // so they never start the event screen or the "Next Event" countdown here.
         // Returns the list, [] if the document does not exist, or null if it could not be read
         async function fetchSpecialPrayers() {
             try {
@@ -1859,9 +1842,6 @@
                 }
             }
 
-            // v2: admin special prayers dated today (and currently visible)
-            events.push(...customEventsFor(spDateKey(day), now));
-
             // Sort by time
             events.sort((a, b) => a.minutes - b.minutes);
 
@@ -1883,11 +1863,7 @@
 
             // If all events have passed, return the first event of tomorrow.
             // v2: uses tomorrow's real times when they are loaded (otherwise today's, as before);
-            // admin special prayers only count if they are actually dated tomorrow.
-            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-            const tomorrowEvents = (prayerData.tomorrow
-                ? getAllEvents(true)
-                : events.filter(e => !e.isCustom).concat(customEventsFor(spDateKey(tomorrow), now)))
+            const tomorrowEvents = (prayerData.tomorrow ? getAllEvents(true) : events.slice())
                 .sort((a, b) => a.minutes - b.minutes);
             if (tomorrowEvents.length > 0) {
                 return { ...tomorrowEvents[0], isTomorrow: true };
@@ -2079,9 +2055,8 @@
             // --- v2: admin-created special prayers (only while visible) ---
             const now = new Date();
             customSpecials.filter(sp => isSpecialPrayerVisible(sp, now)).forEach(sp => {
-                const isNextCustom = nextEvent && nextEvent.prayer === `custom:${sp.id}`;
                 html += `
-                    <div class="special-card ${isNextCustom ? 'next-prayer' : ''}" data-prayer="custom" data-custom-id="${escapeHtml(sp.id)}">
+                    <div class="special-card" data-prayer="custom" data-custom-id="${escapeHtml(sp.id)}">
                         <div class="special-name">${escapeHtml(sp.name)}</div>
                         <div class="special-time-value">${escapeHtml(formatSpecialWhen(sp, now))}</div>
                     </div>
