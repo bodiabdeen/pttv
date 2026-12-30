@@ -55,6 +55,20 @@
             font-size: clamp(11px, 1vw, 15px); padding: 4px 10px; border-radius: 6px;
         }
 
+        /* Fullscreen button: top centre, shown only while the page is not fullscreen (see the script
+           after the event screen). Above the event screen, so it works there too. */
+        .fullscreen-btn {
+            position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9000;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 0, 0, 0.55); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.35);
+            font: inherit; font-weight: 600; font-size: clamp(12px, 1vw, 22px); line-height: 1.2;
+            padding: 0.5em 1em; border-radius: 999px; cursor: pointer; white-space: nowrap;
+        }
+        .fullscreen-btn:hover { background: rgba(0, 0, 0, 0.8); }
+        .fullscreen-btn:focus-visible { outline: 3px solid #FFE08A; outline-offset: 2px; }
+        .fullscreen-btn svg { width: 1.1em; height: 1.1em; }
+        .fullscreen-btn.hidden { display: none; }
+
         /* ===== v2: gentle animations =====
            Calm on purpose: nothing flashes or moves fast. All of it is switched off
            automatically when the device asks for reduced motion (see the end of this block). */
@@ -869,6 +883,40 @@
             </div>
         </div>
     </div>
+
+    <!-- Fullscreen button: hidden while the page is fullscreen, and on devices that cannot do it -->
+    <button type="button" id="fullscreenBtn" class="fullscreen-btn hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+        Full screen
+    </button>
+    <script>
+        // Kept apart from the main script, so the button works even if the prayer times cannot load.
+        (() => {
+            const btn = document.getElementById('fullscreenBtn');
+            const root = document.documentElement;
+            // Older TV browsers and iPads only know the "webkit" names
+            const request = root.requestFullscreen || root.webkitRequestFullscreen;
+            const allowed = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+            const displayMode = window.matchMedia('(display-mode: fullscreen)');
+
+            // F11 and kiosk mode do not set fullscreenElement, so the display mode and window size count too
+            const isFullscreen = () =>
+                !!(document.fullscreenElement || document.webkitFullscreenElement) ||
+                displayMode.matches ||
+                (window.innerWidth >= screen.width && window.innerHeight >= screen.height);
+
+            const update = () => btn.classList.toggle('hidden', !request || !allowed || isFullscreen());
+
+            btn.addEventListener('click', async () => {
+                try { await request.call(root); }
+                catch (e) { console.warn('Fullscreen was refused:', e); }
+                update();
+            });
+            ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, update));
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
 
     <!-- Firebase SDK -->
     <script type="module">

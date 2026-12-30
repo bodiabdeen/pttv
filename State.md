@@ -87,3 +87,10 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 * Both pages use the same saved data (`pt_tv_cache_v2`), so the offline start-up keeps working across the switch.
 * When the TV changes: the page reloads itself once a day at 03:00 (only when online). GitHub Pages caches for 10 minutes, so the TV picks up Emerald at the next 03:00 reload, or straight away if it is restarted or refreshed.
 * To go back: copy `index-classic.html` over `index.html`, or choose the branch `pttv/v1.5` in the Pages settings.
+
+## 30 December 2026: fullscreen button (branch `pttv/v2.0-fullscreen-button`, published with the owner's approval)
+
+* `index.html`, `index-emerald.html` and `index-classic.html`: a "Full screen" button at the top centre, on the normal and event screens. It is hidden in fullscreen (by the button, F11 or kiosk mode) and on devices that do not support fullscreen.
+* Checked in Edge with live data: hides and returns correctly with the button and with browser fullscreen; covers no text from 1024x700 to 3840x2000 (event screen checked on Emerald only); no page errors.
+* Known limit: the daily 03:00 reload ends fullscreen started with the button (browsers do not let a page restore it without a click). Browser fullscreen survived a reload, so the masjid TV should use F11 or kiosk mode.
+* The TV picks it up at its next 03:00 reload, or straight away if it is refreshed.
