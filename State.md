@@ -2,7 +2,7 @@
 
 Branch `pttv/v2.0`, created on 18 November 2026 from `pttv/v1.5` (it was called `pttv/v1.6` until the owner made this release 2.0 everywhere). GitHub Pages serves `https://pttv.abdeen.uk/` from this branch from 18 November 2026; before that it served `pttv/v1.5`, whose last Pages build (August 2026) had failed.
 
-Files (since 31 December 2026): `index.html` is the TV (Emerald look) and `iaiom.html` the website widget (Classic). Older entries below also mention `index-classic.html`, `index-emerald.html`, `index-emerald-v3.html` and `iaiom-emerald.html`, which were removed that day. Each file carries `<meta name="version" content="2.0">`. `.nojekyll` makes Pages serve the files as they are.
+Files (since 31 December 2026): `index.html` is the TV (Emerald look) and `iaiom-emerald.html` the website widget (Emerald). Older entries below also mention `index-classic.html`, `index-emerald.html`, `index-emerald-v3.html` and `iaiom.html`, which were removed that day. Each file carries `<meta name="version" content="2.0">`. `.nojekyll` makes Pages serve the files as they are.
 
 ## Done on this branch
 
@@ -102,3 +102,8 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 * Checked by running the page's own event code minute by minute with gaps of 10, 15, 17, 20, 21 and 45 minutes, and a Friday; also in Edge with live data and a shifted clock (Dhuhr adhan 12:23, iqama 13:25: event screen until 12:38, normal screen until 13:25, then the iqama screen for 5 minutes), with no page errors.
 * The owner now cares only about `index.html`, and wants `iaiom.html` kept for future work. With the owner's approval, `index-classic.html`, `index-emerald.html`, `index-emerald-v3.html` and `iaiom-emerald.html` were deleted.
 * To get an old page back: `git checkout 37afba8 -- index-classic.html` (or another of the four). To undo the limit, take `index.html` from the same commit.
+
+## 31 December 2026: Emerald widget restored (branch `pttv/v2.0-restore-emerald-widget`, published with the owner's approval)
+
+* The owner's screenshot of the masjid website shows it uses the Emerald widget, so `iaiom-emerald.html` was restored unchanged from commit `37afba8` and the Classic `iaiom.html` was deleted instead. This corrects the entry above.
+* To get the Classic widget back: `git checkout 37afba8 -- iaiom.html`.
