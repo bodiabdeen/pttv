@@ -107,3 +107,9 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 
 * The owner's screenshot of the masjid website shows it uses the Emerald widget, so `iaiom-emerald.html` was restored unchanged from commit `37afba8` and the Classic `iaiom.html` was deleted instead. This corrects the entry above.
 * To get the Classic widget back: `git checkout 37afba8 -- iaiom.html`.
+
+## 31 December 2026: adhan event screen limit is now 5 minutes (branch `pttv/v2.0-event-limit-5`, published with the owner's approval)
+
+* `index.html`: the limit went from 15 to 5 minutes, and gaps of up to 10 minutes (was 20) are still shown whole. Jumu'ah and Jumu'ah 2 stay exempt. This replaces the numbers in the entry above.
+* Checked in Edge with live data and a shifted clock: Dhuhr, Isha and Fajr today, and both Jumu'ah prayers with the clock on Friday 1 January; no page errors.
+* Known: when the start time and the adhan are the same minute, the "Start Time" screen wins. Its 5 minutes now cover the whole limit, so after a long gap (Dhuhr today) the "Adhan" title is not shown. Not changed; offered to the owner.

@@ -1612,8 +1612,8 @@
         // iqama, but after a long gap it gives way to the normal screen, which counts down to the iqama.
         // Gaps slightly over the limit are left whole, so the normal screen never appears for only a
         // minute or two. Jumu'ah does not use this: its event screen stays up for the whole khutba.
-        const ADHAN_SCREEN_MAX = 15;        // minutes
-        const ADHAN_SCREEN_WHOLE_GAP = 20;  // minutes: gaps up to this long are shown in full
+        const ADHAN_SCREEN_MAX = 5;         // minutes
+        const ADHAN_SCREEN_WHOLE_GAP = 10;  // minutes: gaps up to this long are shown in full
         function adhanScreenMinutes(gap) {
             if (gap <= 0) return 5;
             return gap <= ADHAN_SCREEN_WHOLE_GAP ? gap : ADHAN_SCREEN_MAX;
