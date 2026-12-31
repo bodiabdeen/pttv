@@ -99,5 +99,5 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 
 * `index-v3.html` (a copy of `index.html`): when a daily prayer's adhan to iqama gap is longer than 20 minutes, the event screen shows for 15 minutes after the adhan, then the normal screen counts down to the iqama. Gaps up to 20 minutes are unchanged, so the normal screen never appears for only a minute or two.
 * Jumu'ah and Jumu'ah 2 are exempt: their event screen still stays up from the adhan until the iqama.
-* Checked by running the page's own event code minute by minute with gaps of 10, 15, 17, 20, 21 and 45 minutes, and a Friday; the review copy also loads in Edge with live data.
+* Checked by running the page's own event code minute by minute with gaps of 10, 15, 17, 20, 21 and 45 minutes, and a Friday; also in Edge with live data and a shifted clock (Dhuhr adhan 12:23, iqama 13:25: event screen until 12:38, normal screen until 13:25, then the iqama screen for 5 minutes), with no page errors.
 * The owner now cares only about `index.html`, and wants `iaiom.html` kept for future work. The Classic TV page was therefore not changed. Removing the other pages is still to be confirmed.
