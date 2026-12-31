@@ -2,7 +2,7 @@
 
 Branch `pttv/v2.0`, created on 18 November 2026 from `pttv/v1.5` (it was called `pttv/v1.6` until the owner made this release 2.0 everywhere). GitHub Pages serves `https://pttv.abdeen.uk/` from this branch from 18 November 2026; before that it served `pttv/v1.5`, whose last Pages build (August 2026) had failed.
 
-Files: `index.html` is the TV (Classic look), `index-emerald.html` the TV in the Emerald look, `iaiom.html` the website widget (Classic) and `iaiom-emerald.html` the widget in Emerald. Each file carries `<meta name="version" content="2.0">`. A change to how a page works must be made in both its Classic and Emerald files. `.nojekyll` makes Pages serve the files as they are.
+Files (since 31 December 2026): `index.html` is the TV (Emerald look) and `iaiom.html` the website widget (Classic). Older entries below also mention `index-classic.html`, `index-emerald.html`, `index-emerald-v3.html` and `iaiom-emerald.html`, which were removed that day. Each file carries `<meta name="version" content="2.0">`. `.nojekyll` makes Pages serve the files as they are.
 
 ## Done on this branch
 
@@ -95,9 +95,10 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 * Known limit: the daily 03:00 reload ends fullscreen started with the button (browsers do not let a page restore it without a click). Browser fullscreen survived a reload, so the masjid TV should use F11 or kiosk mode.
 * The TV picks it up at its next 03:00 reload, or straight away if it is refreshed.
 
-## 31 December 2026: limit on the adhan event screen (branch `pttv/v2.0-event-limit`, review copy only)
+## 31 December 2026: limit on the adhan event screen (branch `pttv/v2.0-event-limit`, published with the owner's approval)
 
-* `index-v3.html` (a copy of `index.html`): when a daily prayer's adhan to iqama gap is longer than 20 minutes, the event screen shows for 15 minutes after the adhan, then the normal screen counts down to the iqama. Gaps up to 20 minutes are unchanged, so the normal screen never appears for only a minute or two.
+* `index.html` (reviewed first as `index-v3.html`): when a daily prayer's adhan to iqama gap is longer than 20 minutes, the event screen shows for 15 minutes after the adhan, then the normal screen counts down to the iqama. Gaps up to 20 minutes are unchanged, so the normal screen never appears for only a minute or two.
 * Jumu'ah and Jumu'ah 2 are exempt: their event screen still stays up from the adhan until the iqama.
 * Checked by running the page's own event code minute by minute with gaps of 10, 15, 17, 20, 21 and 45 minutes, and a Friday; also in Edge with live data and a shifted clock (Dhuhr adhan 12:23, iqama 13:25: event screen until 12:38, normal screen until 13:25, then the iqama screen for 5 minutes), with no page errors.
-* The owner now cares only about `index.html`, and wants `iaiom.html` kept for future work. The Classic TV page was therefore not changed. Removing the other pages is still to be confirmed.
+* The owner now cares only about `index.html`, and wants `iaiom.html` kept for future work. With the owner's approval, `index-classic.html`, `index-emerald.html`, `index-emerald-v3.html` and `iaiom-emerald.html` were deleted.
+* To get an old page back: `git checkout 37afba8 -- index-classic.html` (or another of the four). To undo the limit, take `index.html` from the same commit.

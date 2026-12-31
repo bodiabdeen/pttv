@@ -1608,6 +1608,17 @@
             return hours * 60 + minutes;
         }
 
+        // How long the event screen stays up after a daily prayer's adhan. It normally stays until the
+        // iqama, but after a long gap it gives way to the normal screen, which counts down to the iqama.
+        // Gaps slightly over the limit are left whole, so the normal screen never appears for only a
+        // minute or two. Jumu'ah does not use this: its event screen stays up for the whole khutba.
+        const ADHAN_SCREEN_MAX = 15;        // minutes
+        const ADHAN_SCREEN_WHOLE_GAP = 20;  // minutes: gaps up to this long are shown in full
+        function adhanScreenMinutes(gap) {
+            if (gap <= 0) return 5;
+            return gap <= ADHAN_SCREEN_WHOLE_GAP ? gap : ADHAN_SCREEN_MAX;
+        }
+
         // Get all events in chronological order
         function getAllEvents(forTomorrow = false) {
             const now = new Date();
@@ -1650,7 +1661,7 @@
                         displayName: `${PRAYER_NAMES[prayer].en} - Adhan`,
                         displayNameAr: `${PRAYER_NAMES[prayer].ar} - أذان`,
                         isSpecial: false,
-                        durationMinutes: matDuration > 0 ? matDuration : 5
+                        durationMinutes: adhanScreenMinutes(matDuration)
                     });
                 } else if (mat !== null && !(isFriday && prayer === 'dhuhr')) {
                     events.push({
