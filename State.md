@@ -94,3 +94,10 @@ All pages: `?emulator` on localhost uses the local Firebase emulators and shows 
 * Checked in Edge with live data: hides and returns correctly with the button and with browser fullscreen; covers no text from 1024x700 to 3840x2000 (event screen checked on Emerald only); no page errors.
 * Known limit: the daily 03:00 reload ends fullscreen started with the button (browsers do not let a page restore it without a click). Browser fullscreen survived a reload, so the masjid TV should use F11 or kiosk mode.
 * The TV picks it up at its next 03:00 reload, or straight away if it is refreshed.
+
+## 31 December 2026: limit on the adhan event screen (branch `pttv/v2.0-event-limit`, review copy only)
+
+* `index-v3.html` (a copy of `index.html`): when a daily prayer's adhan to iqama gap is longer than 20 minutes, the event screen shows for 15 minutes after the adhan, then the normal screen counts down to the iqama. Gaps up to 20 minutes are unchanged, so the normal screen never appears for only a minute or two.
+* Jumu'ah and Jumu'ah 2 are exempt: their event screen still stays up from the adhan until the iqama.
+* Checked by running the page's own event code minute by minute with gaps of 10, 15, 17, 20, 21 and 45 minutes, and a Friday; the review copy also loads in Edge with live data.
+* The owner now cares only about `index.html`, and wants `iaiom.html` kept for future work. The Classic TV page was therefore not changed. Removing the other pages is still to be confirmed.
